@@ -73,7 +73,13 @@ Import dependency graph (relevant when adding cross-service types):
 - `generated/protobuf-es/` - TypeScript via Protobuf-ES/Connect-ES with index.ts barrels
 
 ### Releases
-Consumers pin by git tag (`vX.Y.Z`, semver, published as GitHub releases). `main` is often a few commits ahead of the latest tag (see `git tag`); tagging is a separate step from merging and is not something to do unprompted. Commits are squash-merged PRs whose titles carry the `(#N)` suffix, so the PR title is the commit message.
+Consumers pin by git tag (`vX.Y.Z`, semver, published as GitHub releases). `main` is often a few commits ahead of the latest tag (see `git tag`); tagging is a separate step from merging and is not something to do unprompted. PRs are squash-merged; see **Commits and PR titles** below.
+
+## Commits and PR titles
+
+- Commit subjects and PR titles use conventional commits: `type(scope): summary`, with the summary in the imperative and starting lowercase. Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`. The scope is optional and names the area, e.g. `feat(transaction): add the v1 swap format`. Mark a breaking change with `!` after the type or scope.
+- PRs are squash-merged, and GitHub appends `(#N)`. A PR with a single commit lands with that commit's subject; a PR with several lands with the PR title, which then summarizes the whole change. So every commit subject follows the format, not only the PR title.
+- History before December 2026 uses plain imperative titles (`Move swaps to the v1 transaction format (#72)`). Leave it as it is.
 
 ## Architecture
 
