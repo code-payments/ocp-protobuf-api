@@ -56,7 +56,7 @@ Version notes: the committed TS uses the class-based Protobuf-ES v1 API (`protoc
 
 - Default to additive changes: new fields or `oneof` variants.
 - Never renumber or retype an existing field.
-- Never rename or remove a public field, message, enum, enum value, RPC or service without the user's explicit approval. A rename is wire-compatible but breaks generated code and JSON names. An approved field removal reserves the field's number and name.
+- Never rename or remove a public field, message, enum, enum value, RPC or service without the user's explicit approval. A field rename keeps the binary wire format but breaks generated code and JSON names; an RPC or service rename changes the gRPC method path and breaks existing clients. An approved field removal reserves the field's number and name.
 - `VerifiedLaunchapdCurrencyReserveStateBatch` and `AckMesssagesResponse` are misspelled and stay that way under any circumstances.
 
 ## Conventions
