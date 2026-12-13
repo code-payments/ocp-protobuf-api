@@ -47,13 +47,8 @@ Version notes: the committed TS uses the class-based Protobuf-ES v1 API (`protoc
 
 ## Adding a proto file or service
 
-- Keep the `ocp_` filename prefix, which avoids filename conflicts with implementation apps, and copy the header. `transaction` keeps a legacy `APB` prefix; use `CPB`:
-  ```proto
-  package ocp.<domain>.v1;
-  option go_package = "github.com/code-payments/ocp-protobuf-api/generated/go/<domain>/v1;<domain>";
-  option java_package = "com.codeinc.gen.<domain>.v1";
-  option objc_class_prefix = "CPB<Domain>V1";
-  ```
+- Keep the `ocp_` filename prefix, which avoids filename conflicts with implementation apps.
+- Copy the header options (`package`, `go_package`, `java_package`, `objc_class_prefix`) from a neighbouring service proto such as `proto/balance/v1/ocp_balance_service.proto`, substituting the domain. New files use the `CPB` prefix in `objc_class_prefix`; `transaction` alone keeps a legacy `APB` prefix, which must not be copied.
 - `index.ts` barrels are generated, but by hand add a link to the new proto in the README's **Services** list, and list a new domain under Layout.
 
 ## Compatibility
