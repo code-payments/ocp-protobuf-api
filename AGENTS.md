@@ -66,7 +66,7 @@ Version notes: the committed TS uses the class-based Protobuf-ES v1 API (`protoc
 ## Conventions
 
 - **Style.** Match the surrounding style rather than "fixing" lint: bare enum values like `OK = 0`, `oneof Filter`, PascalCase values in `CanWithdrawToAccountResponse.AccountType`.
-- **Authentication.** Requests that need authentication carry a `signature` field over `serialize(request)` with the signature field(s) unset, made with the relevant private key and documented in a comment; new authenticated RPCs follow this. Whether the server requires or verifies a signature is server behaviour, not inferable from the schema or a `signature` field's presence: don't assert it without evidence from the proto comments and the server implementation.
+- **Authentication.** Authenticated requests carry a `signature` over `serialize(request)` with the signature field(s) unset; new authenticated RPCs follow this and document it in a comment. Whether the server requires or verifies a signature is server behaviour that neither the schema nor a field's presence shows: confirm it from the proto comments and the server implementation before asserting it.
 - **Validation.** Give every new field `protoc-gen-validate` rules, following similar existing fields.
 - **Results.** New responses default to a nested `Result`/`Code` enum with `OK = 0`, not gRPC status codes.
 - **Bidirectional streams** multiplex message types with a `oneof` marked `option (validate.required) = true`.
