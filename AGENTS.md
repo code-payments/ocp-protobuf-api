@@ -22,7 +22,7 @@ go mod tidy -diff  # go.mod matches what the generated code imports
 
 All three `make` targets delete generated output: `make` removes `generated/` before building the images, and each language target empties its own directory. They write nothing outside `generated/`, so work elsewhere is unaffected.
 
-**Ordinary regeneration.** Before running any of them, `git status --porcelain -- generated/` must print nothing. If it prints anything, don't regenerate: stop and report it. Don't commit, stash or otherwise set that work aside unless the user authorizes it.
+**Ordinary regeneration.** Before running any of them, `git status --porcelain -- generated/` and `git ls-files --others -- generated/` (untracked files, including ignored ones that status can hide) must both print nothing. If either prints anything, don't regenerate: stop and report it. Don't commit, stash or otherwise set that work aside unless the user authorizes it.
 
 **Merge or rebase conflicts in `generated/`**, `index.ts` included, are resolved by regenerating, never by hand-merging. Start a merge or rebase only when `generated/` is clean, so every change there is the merge's own. Before regenerating, check that every line `git status --porcelain -- generated/` prints is a conflict (`U` in its code, or `AA`/`DD`) or staged with nothing unstaged (a space as its second character). Any other line, such as `??` or ` M`, is work the merge didn't produce, which `make` would delete: stop and report it. Otherwise resolve any `.proto` conflicts first, then regenerate and stage the output.
 
