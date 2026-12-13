@@ -83,7 +83,7 @@ Compatibility: the committed TS uses the class-based Protobuf-ES v1 API (`protoc
 
 ## Protocol concepts
 
-- **Intents never exchange transactions.** Each side builds the transaction or Code VM instruction from exchanged accounts and arguments, and the server checks the client's signatures against its own. `SubmitIntent` streams `SubmitActions` → `ServerParameters` (one per action, in order) → `SubmitSignatures` → `Success`/`Error`. `Action.id` equals its index; every action and metadata carries its `mint`.
+- **Intents never exchange transactions.** Each side builds the transaction or Code VM instruction from exchanged accounts and arguments, and the server checks the client's signatures against its own. `SubmitIntent` streams `SubmitActions` → `ServerParameters` (one per action, in order) → `SubmitSignatures` → `Success`/`Error`; when nothing needs the client's signature, the server answers `SubmitActions` with `Success` directly. `Action.id` equals its index; every action and metadata carries its `mint`.
 - **Intent metadata types** each document an exact action spec; keep it in sync. Any intent may carry `AppMetadata` (1–4096 bytes). "Indirect send" is the current term for what some names still call remote send or gift card.
 - **Verified data.** `VerifiedCoreMintFiatExchangeRate` and `VerifiedLaunchpadCurrencyReserveState` are server-signed so clients can submit them back as proofs (`VerifiedExchangeData`). New price or state data that feeds payments should follow this pattern.
 - **Swaps sit outside intents:** best effort, balances applied after finalization. Their server parameters list Solana instructions in comments; update them when a flow changes. Clients requesting v1 transactions (`transaction_version`) must still handle v0 parameters.
