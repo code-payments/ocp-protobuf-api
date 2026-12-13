@@ -75,8 +75,8 @@ Compatibility: the committed TS uses the class-based Protobuf-ES v1 API (`protoc
 - **Locked misspellings.** `VerifiedLaunchapdCurrencyReserveStateBatch` and `AckMesssagesResponse` stay.
 - **Authentication.** Nearly every request carries a `signature` over `serialize(request)` with the signature field(s) unset, made with the relevant private key; new RPCs should follow this. Exceptions: public reads of blockchain or market state (`GetBalances`, every Currency RPC except `Launch`/`UpdateIcon`/`UpdateMetadata`, `CanWithdrawToAccount`) and `AckMessages`.
 - **Validation.** Give every new field `protoc-gen-validate` rules: required messages, byte lengths, regex patterns (currency codes `^[a-z]{3,4}$`, printable-ASCII names, hex colors), enum rules (`not_in: 0`, `in`, `defined_only`), `const` for fixed protocol values, repeated min/max items (1024 is the usual cap, commented `// Arbitrary`).
-- **Results.** Responses use a nested `Result`/`Code` enum with `OK = 0`, not gRPC status codes. Streams use separate `Success` and `Error` messages with their own codes.
-- **Streams** multiplex message types with a `oneof` marked `option (validate.required) = true`.
+- **Results.** Responses use a nested `Result`/`Code` enum with `OK = 0`, not gRPC status codes. The intent and swap streams use separate `Success` and `Error` messages with their own codes.
+- **Bidirectional streams** multiplex message types (request/pong, response/ping, initiate/submit signatures) with a `oneof` marked `option (validate.required) = true`.
 - **Direction.** When a message travels both ways, split server-set and client-set fields (e.g. `server_exchange_data` vs `client_exchange_data` in a `oneof`) and document which side sets each.
 - **Amounts.** Token amounts are `uint64` quarks; fiat amounts are doubles; limits are floats.
 - **Comments are the contract.** RPC semantics, action specs, Solana instruction lists and keepalive protocols live in proto comments, and clients and server are written against them. Update them with every behaviour change.
