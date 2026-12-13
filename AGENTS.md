@@ -24,9 +24,9 @@ All three `make` targets delete generated output: `make` removes `generated/` be
 
 **Ordinary regeneration.** Before running any of them, `git status --porcelain -- generated/` and `git ls-files --others -- generated/` (untracked files, including ignored ones that status can hide) must both print nothing. If either prints anything, don't regenerate: stop and report it. Don't commit, stash or otherwise set that work aside unless the user authorizes it.
 
-**Merge or rebase conflicts in `generated/`**, `index.ts` included, are resolved by regenerating, never by hand-merging. Start a merge or rebase only when both checks above pass, so the changes git then makes in `generated/` are the merge's own. Regenerate only if nothing there has been edited or staged since, other than by git itself; `git ls-files --others -- generated/` still prints nothing; and every line `git status --porcelain -- generated/` prints is a conflict (`U` in its code, or `AA`/`DD`) or staged with nothing unstaged (a space as its second character). Status can't show who made a change, so if you can't confirm all of this, stop and report rather than regenerate. Otherwise resolve any `.proto` conflicts first, then regenerate and stage the output.
+**Merge or rebase conflicts in `generated/`**, `index.ts` included, are resolved by regenerating, never by hand-merging. Start a merge or rebase only when both checks above pass. Regenerate only if every change in `generated/` came from git's merge: nothing there has been edited or staged since the merge began except by git, and `git ls-files --others -- generated/` still prints nothing. If you can't confirm that, stop and report rather than regenerate. Otherwise resolve any `.proto` conflicts first, then regenerate and stage the output. If regeneration fails during conflict resolution, stop and report: don't run the recovery command below or try another fix.
 
-If a failed run leaves tracked generated files missing, restore only those, which leaves modified and untracked files alone:
+**Recovery.** Only after a failed ordinary regeneration, with no unresolved merge or rebase conflicts, restore any tracked generated files it left missing. This restores only missing tracked files and leaves modified and untracked files alone:
 
 ```bash
 git ls-files -z --deleted -- generated/ | xargs -0 git restore --
