@@ -35,7 +35,7 @@ Never hand-edit anything under `generated/`. Resolve merge conflicts there, `ind
 After `make`, expect changes only in:
 - the edited `.proto` and its `generated/go/<domain>/v1` and `generated/protobuf-es/<domain>/v1`;
 - `index.ts` files whose only change is line order. Barrels are written in `find` order, which depends on the filesystem; commit these;
-- `index.ts` files exporting newly generated files. The root `index.ts` gets one `export * as <Domain>` line per `.proto` file, so a new `.proto` in an existing domain adds a duplicate line. That is expected.
+- `index.ts` files exporting newly generated files. The root `index.ts` gets one `export * as <Domain>` line per `.proto` file, so a new `.proto` in an existing domain adds an expected duplicate line.
 
 The images are only partly pinned (unversioned npm generators, `googleapis` at its latest commit, `protoc` from apt on floating base images), so a fresh image build may change the output or fail. Generated changes your edit didn't call for (a new `protoc` version in every Go header, every TS file rewritten) are not committed, not hand-fixed and not worked around by editing the build files: stop and report them.
 
@@ -72,5 +72,5 @@ Version notes: the committed TS uses the class-based Protobuf-ES v1 API (`protoc
 
 ## Commits, PRs and releases
 
-- Commit subjects and PR titles use conventional commits: `type(scope): summary`, the summary imperative and lowercase. Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`. The scope is optional and names the area. Mark breaking changes with `!` after the type or scope. Every commit subject follows the format, not only the PR title.
+- Every commit subject and PR title uses conventional commits: `type(scope): summary`, the summary imperative and lowercase. Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`, `build`. The scope is optional and names the area. Mark breaking changes with `!` after the type or scope.
 - Releases are semver tags (`vX.Y.Z`) published as GitHub releases. Tagging is a separate step from merging and not something to do unprompted.
