@@ -38,7 +38,7 @@ go build ./...     # generated Go compiles
 go mod tidy -diff  # go.mod matches what the generated code imports
 ```
 
-`make` deletes `generated/` before building the images, so a failed image build leaves it deleted (`make go` and `make protobuf-es` build their image first). Fix the cause and rerun, or restore only the tracked files now missing, which leaves modified and untracked files alone:
+`make` deletes `generated/` before building the images, so a failed image build leaves it deleted (`make go` and `make protobuf-es` build their image first). Rerunning deletes `generated/` again, including anything modified or added there since, so commit or copy out such work first. To recover without rerunning, restore only the tracked files now missing, which leaves modified and untracked files alone:
 
 ```bash
 git ls-files -z --deleted -- generated/ | xargs -0 git restore --
